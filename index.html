@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS-1: Appointment Setting Fundamentals | Buzzworks VA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage: #8b9d83;
+            --peach: #f6b5a7;
+            --mint: #c9d8c5;
+            --cream: #f8f9f6;
+            --dark: #2d3e2d;
+            --text: #3d4d3d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--sage) 0%, var(--mint) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--peach);
+        }
+
+        .section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            color: var(--sage);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--mint);
+        }
+
+        .section h3 {
+            color: var(--dark);
+            font-size: 1.4rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, var(--mint) 0%, var(--cream) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--sage);
+        }
+
+        .definition-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: var(--cream);
+            border: 2px solid var(--peach);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--sage) 0%, var(--mint) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .metric-desc {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            opacity: 0.85;
+        }
+
+        .workflow-timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+
+        .workflow-item {
+            position: relative;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--cream);
+            border-radius: 12px;
+            border-left: 4px solid var(--peach);
+        }
+
+        .workflow-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 1.5rem;
+            width: 20px;
+            height: 20px;
+            background: var(--peach);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 2px var(--peach);
+        }
+
+        .workflow-time {
+            font-weight: bold;
+            color: var(--sage);
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .challenge, .solution {
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .challenge {
+            background: #ffe8e8;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .solution {
+            background: #e8f5e8;
+            border-left: 4px solid #51cf66;
+        }
+
+        .career-path {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .career-stage {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 2rem 1rem;
+            background: white;
+            border-radius: 12px;
+            border: 3px solid var(--mint);
+            position: relative;
+        }
+
+        .career-stage.active {
+            background: linear-gradient(135deg, var(--peach) 0%, #ffd4c9 100%);
+            border-color: var(--peach);
+            transform: scale(1.05);
+        }
+
+        .career-stage h4 {
+            color: var(--dark);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .arrow {
+            font-size: 2rem;
+            color: var(--sage);
+        }
+
+        .success-checklist {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .checklist-item {
+            padding: 1rem;
+            margin: 0.75rem 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--sage);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--sage);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .day-in-life {
+            background: linear-gradient(135deg, var(--cream) 0%, white 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            border: 2px solid var(--mint);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .challenge-solution {
+                grid-template-columns: 1fr;
+            }
+
+            .career-path {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--sage);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">BUZZWORKS VA</div>
+        <h1>MODULE AS-1</h1>
+        <div class="subtitle">Appointment Setting Fundamentals</div>
+        <div class="meta-info">
+            <div class="meta-item">
+                <span>⏱️</span>
+                <span>Duration: 3 Hours</span>
+            </div>
+            <div class="meta-item">
+                <span>📚</span>
+                <span>Week 2 - Role-Specific Training</span>
+            </div>
+            <div class="meta-item">
+                <span>🎯</span>
+                <span>Phase 2A</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="intro-section">
+            <h2>Welcome to Your Career as an Appointment Setter</h2>
+            <p>This module will transform you from a novice into a confident appointment setter who understands the critical role you play in helping real estate agents scale their businesses. You are the bridge between potential clients and life-changing opportunities.</p>
+        </div>
+
+        <div class="section">
+            <h2>What is an Appointment Setter?</h2>
+            
+            <div class="definition-box">
+                <p><strong>An Appointment Setter</strong> is a specialized professional who connects with potential clients through calls, identifies qualified leads, and schedules appointments for real estate agents. You are the first voice of trust that prospects hear, and your ability to build rapport quickly determines whether a homeowner gets the help they need.</p>
+            </div>
+
+            <h3>Your Core Mission</h3>
+            <p>As an appointment setter at Buzzworks VA, your mission is threefold:</p>
+            
+            <div class="highlight-box">
+                <p><strong>1. Connect:</strong> Reach out to homeowners who may need to sell their property quickly or are exploring their options.</p>
+                <p><strong>2. Qualify:</strong> Ask the right questions to determine if the lead is a good fit for our agent's services.</p>
+                <p><strong>3. Schedule:</strong> Book qualified appointments that have a high likelihood of showing up and converting into deals.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>How Appointment Setters Help Agents Scale</h2>
+            
+            <p>Real estate investors and agents are skilled at negotiating deals, analyzing properties, and closing transactions. However, their time is limited. Here's where you become invaluable:</p>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Agent Time Saved</div>
+                    <div class="metric-number">20+</div>
+                    <div class="metric-desc">Hours per week freed for deal-making</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Pipeline Growth</div>
+                    <div class="metric-number">3-5x</div>
+                    <div class="metric-desc">More qualified appointments booked</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Lead Response</div>
+                    <div class="metric-number">5 min</div>
+                    <div class="metric-desc">Average response time vs hours</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Revenue Impact</div>
+                    <div class="metric-number">$50K+</div>
+                    <div class="metric-desc">Additional monthly revenue potential</div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>The Multiplication Effect</h3>
+                <p>When an agent tries to do everything themselves, they can handle maybe 2-3 appointments per day. With you as their appointment setter making 40-50 calls daily, you can book 10-15 appointments per week. This allows the agent to focus purely on meeting with motivated sellers and closing deals. You multiply their effectiveness exponentially.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Daily Responsibilities & Workflow</h2>
+            
+            <div class="workflow-timeline">
+                <div class="workflow-item">
+                    <div class="workflow-time">Morning (8:00 AM - 12:00 PM)</div>
+                    <p><strong>Lead Review & Call Blitz</strong></p>
+                    <p>Review your lead list, prioritize hot leads, and begin your calling session. Make 20-30 calls, focusing on new leads and follow-ups. Update CRM with detailed notes after each conversation.</p>
+                </div>
+
+                <div class="workflow-item">
+                    <div class="workflow-time">Midday (12:00 PM - 1:00 PM)</div>
+                    <p><strong>Lunch & Learning</strong></p>
+                    <p>Take a break, review your morning performance, and identify areas for improvement. Listen to recorded calls or review objection-handling techniques.</p>
+                </div>
+
+                <div class="workflow-item">
+                    <div class="workflow-time">Afternoon (1:00 PM - 5:00 PM)</div>
+                    <p><strong>Second Call Session & Appointment Confirmation</strong></p>
+                    <p>Make another 20-30 calls. Confirm tomorrow's appointments. Send SMS reminders to scheduled prospects. Follow up with leads from earlier in the week.</p>
+                </div>
+
+                <div class="workflow-item">
+                    <div class="workflow-time">End of Day (5:00 PM - 5:30 PM)</div>
+                    <p><strong>Reporting & Planning</strong></p>
+                    <p>Update your daily metrics dashboard. Send appointment summary to your agent. Plan tomorrow's call list and review any challenging calls with your supervisor.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Key Performance Metrics</h2>
+            
+            <p>Success as an appointment setter is measurable and achievable. Here are the key metrics you'll track daily:</p>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Calls Per Day</div>
+                    <div class="metric-number">30-60</div>
+                    <div class="metric-desc">Consistent outreach volume is key to success</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Conversations Per Day</div>
+                    <div class="metric-number">15-30</div>
+                    <div class="metric-desc">Actual conversations with decision-makers</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Appointments Per Week</div>
+                    <div class="metric-number">5-15</div>
+                    <div class="metric-desc">Qualified appointments booked and confirmed</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Show Rate Target</div>
+                    <div class="metric-number">70%+</div>
+                    <div class="metric-desc">Percentage of booked appointments that show up</div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>Understanding Your Numbers</h3>
+                <p><strong>Calls Per Day (30-60):</strong> This is your activity baseline. If you're making fewer than 30 calls, you won't have enough conversations. More than 60 might mean you're rushing through calls without quality conversations.</p>
+                
+                <p><strong>Conversations Per Day (15-30):</strong> Not every call connects. Aim for meaningful 2-5 minute conversations where you qualify the lead and build rapport.</p>
+                
+                <p><strong>Appointments Per Week (5-15):</strong> Your primary goal. New setters start at 5-7 appointments weekly, while experienced setters consistently book 10-15.</p>
+                
+                <p><strong>Show Rate (70%+):</strong> This is critical. A 50% show rate means you're booking the wrong people. 70%+ means you're qualifying properly and building genuine interest.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Success Criteria</h2>
+            
+            <p>What does success look like for an appointment setter at Buzzworks VA? Here's your roadmap:</p>
+
+            <div class="success-checklist">
+                <div class="checklist-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <strong>Consistent Activity:</strong> Make 30-60 calls daily without fail, maintaining energy and enthusiasm throughout the day.
+                    </div>
+                </div>
+                <div class="checklist-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <strong>Quality Conversations:</strong> Engage in 15-30 meaningful conversations where you listen actively and ask probing questions.
+                    </div>
+                </div>
+                <div class="checklist-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <strong>Appointment Goals:</strong> Book 5-15 qualified appointments per week with a 70%+ show rate.
+                    </div>
+                </div>
+                <div class="checklist-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <strong>CRM Mastery:</strong> Update every lead interaction with detailed notes within 5 minutes of ending the call.
+                    </div>
+                </div>
+                <div class="checklist-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <strong>Professional Growth:</strong> Actively seek feedback, listen to call recordings, and improve your scripts and techniques weekly.
+                    </div>
+                </div>
+                <div class="checklist-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <strong>Team Collaboration:</strong> Communicate promptly with agents about appointment details and lead quality concerns.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Common Challenges & Solutions</h2>
+            
+            <p>Every appointment setter faces obstacles. The difference between success and struggle is knowing how to overcome them:</p>
+
+            <div class="challenge-solution">
+                <div class="challenge">
+                    <h4>❌ Challenge: Call Reluctance</h4>
+                    <p>Fear of rejection leads to avoiding calls or making fewer than required.</p>
+                </div>
+                <div class="solution">
+                    <h4>✓ Solution: Mindset Reframe</h4>
+                    <p>Remember: "No" just means "not now." Every call is practice. Set micro-goals: "I'll make 10 calls before break." Celebrate small wins. Track your best calls for motivation.</p>
+                </div>
+            </div>
+
+            <div class="challenge-solution">
+                <div class="challenge">
+                    <h4>❌ Challenge: Low Show Rates</h4>
+                    <p>Booking appointments that don't show up wastes everyone's time and hurts your metrics.</p>
+                </div>
+                <div class="solution">
+                    <h4>✓ Solution: Better Qualification</h4>
+                    <p>Dig deeper during qualification. Confirm genuine motivation. Use appointment confirmation calls 24 hours before. Ask: "On a scale of 1-10, how ready are you to discuss selling?"</p>
+                </div>
+            </div>
+
+            <div class="challenge-solution">
+                <div class="challenge">
+                    <h4>❌ Challenge: Handling Objections</h4>
+                    <p>Prospects say "I'm not interested," "Call me back later," or "Just send me info."</p>
+                </div>
+                <div class="solution">
+                    <h4>✓ Solution: Objection Scripts</h4>
+                    <p>Have prepared responses. "I understand you're busy—that's exactly why I'm calling. Let's find just 15 minutes that work for you." Use the feel-felt-found technique.</p>
+                </div>
+            </div>
+
+            <div class="challenge-solution">
+                <div class="challenge">
+                    <h4>❌ Challenge: Burnout from Repetition</h4>
+                    <p>Making the same calls repeatedly feels monotonous and draining.</p>
+                </div>
+                <div class="solution">
+                    <h4>✓ Solution: Gamification & Variety</h4>
+                    <p>Create personal challenges: "I'll beat yesterday's appointment count." Vary your script tone. Take micro-breaks between call sessions. Focus on the people you're helping, not just the numbers.</p>
+                </div>
+            </div>
+
+            <div class="challenge-solution">
+                <div class="challenge">
+                    <h4>❌ Challenge: Inconsistent Lead Quality</h4>
+                    <p>Some days you have great leads; other days the list is full of disconnected numbers and non-motivated sellers.</p>
+                </div>
+                <div class="solution">
+                    <h4>✓ Solution: Lead Feedback Loop</h4>
+                    <p>Communicate with your supervisor about lead quality. Focus on working referrals and warm leads first. Develop your own lead-scoring system to prioritize your call list effectively.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Your Career Path at Buzzworks VA</h2>
+            
+            <p>Appointment setting isn't just a job—it's the beginning of a lucrative career in real estate support services. Here's your path forward:</p>
+
+            <div class="career-path">
+                <div class="career-stage active">
+                    <h4>Appointment Setter</h4>
+                    <p>Entry Level</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">Master the fundamentals: make calls, book appointments, maintain 70%+ show rates</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="career-stage">
+                    <h4>Senior Appointment Setter</h4>
+                    <p>6-12 Months</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">Consistently book 12-15+ appointments weekly, mentor new setters, handle complex objections</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="career-stage">
+                    <h4>Transaction Coordinator</h4>
+                    <p>12-18 Months</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">Manage deals from contract to close, coordinate with all parties, handle paperwork and deadlines</p>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 2rem;">
+                <h3>What It Takes to Advance</h3>
+                <p><strong>To Senior AS:</strong> Demonstrate consistent performance for 6+ months, achieve 12+ appointments weekly with 75%+ show rates, and show leadership by helping train new setters.</p>
+                <p><strong>To Transaction Coordinator:</strong> Express interest in learning deal management, shadow current TCs, develop organizational skills, and maintain excellent communication with agents and clients.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>A Day in the Life: Meet Sarah</h2>
+            
+            <div class="day-in-life">
+                <p style="font-style: italic; margin-bottom: 1.5rem;">Sarah is a successful appointment setter at Buzzworks VA. Let's walk through her typical Tuesday:</p>
+
+                <h3 style="color: var(--sage); font-size: 1.2rem; margin-top: 1.5rem;">8:00 AM - Morning Prep</h3>
+                <p>Sarah logs into the CRM and reviews her list of 50 leads for the day. She prioritizes 10 hot leads from yesterday who said "call me back" and 5 new referrals from a recent marketing campaign. She reviews her script, takes a deep breath, and sets her goal: book 3 appointments before lunch.</p>
+
+                <h3 style="color: var(--sage); font-size: 1.2rem; margin-top: 1.5rem;">8:15 AM - First Calls</h3>
+                <p>Her first call goes to voicemail—she leaves a friendly message. Second call: disconnected number, she marks it in the CRM. Third call: "Hi, is this Mrs. Johnson? This is Sarah from Buzzworks VA, I'm calling because you inquired about selling your property on Oak Street..."</p>
+                
+                <p style="margin-top: 1rem;">Mrs. Johnson remembers filling out the form. Sarah asks about her situation, learns she inherited the property and isn't sure what to do with it. Sarah qualifies: "On a scale of 1-10, how soon would you like to resolve this?" Mrs. Johnson says 7. Sarah books an appointment for Thursday at 2 PM, sends a calendar invite, and adds detailed notes to the CRM.</p>
+
+                <h3 style="color: var(--sage); font-size: 1.2rem; margin-top: 1.5rem;">10:30 AM - Mid-Morning Check</h3>
+                <p>Sarah has made 25 calls and had 12 conversations. She's booked 2 appointments so far. She takes a 10-minute break, grabs coffee, and reviews a challenging call from earlier where the prospect seemed interested but hesitant. She plans to call him back tomorrow with additional information.</p>
+
+                <h3 style="color: var(--sage); font-size: 1.2rem; margin-top: 1.5rem;">12:30 PM - Lunch & Learning</h3>
+                <p>Sarah reviews her metrics: 30 calls, 15 conversations, 3 appointments booked. She's on track. During lunch, she listens to one of her recorded calls where she successfully handled a "just send me information" objection, reminding herself of techniques that work.</p>
+
+                <h3 style="color: var(--sage); font-size: 1.2rem; margin-top: 1.5rem;">1:30 PM - Afternoon Session</h3>
+                <p>Sarah tackles her follow-up list. She calls 5 people who asked for callbacks. One books immediately, two reschedule, and two become cold leads. She then moves to new leads and makes another 20 calls, booking one more appointment. She confirms tomorrow's appointments via text and phone.</p>
+
+                <h3 style="color: var(--sage); font-size: 1.2rem; margin-top: 1.5rem;">5:00 PM - Wrap-Up</h3>
+                <p>Final tally: 52 calls, 24 conversations, 4 appointments booked. Sarah updates the CRM with all her notes, sends her daily report to her agent, and plans tomorrow's priority calls. She ends the day knowing she's helped four homeowners take the next step toward solving their property challenges.</p>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-top: 2rem; border-left: 4px solid var(--sage);">
+                    <strong>Sarah's Success Secret:</strong> "I remind myself that every call is a chance to help someone. When I started, I was terrified of rejection. Now I realize that 'no' just means I'm one call closer to 'yes.' The key is consistency—show up every day, make your calls, and trust the process."
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="background: linear-gradient(135deg, var(--sage) 0%, var(--mint) 100%); color: white;">
+            <h2 style="color: white; border-bottom-color: rgba(255,255,255,0.3);">Your Journey Starts Now</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8;">You now understand what it means to be an appointment setter, how you help agents scale, and what success looks like. This isn't just about making calls—it's about being the crucial first touchpoint that changes someone's real estate situation for the better.</p>
+            
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-top: 1rem;">In the next modules, we'll dive deeper into scripts, objection handling, CRM systems, and advanced techniques. But remember: the fundamentals you learned today are the foundation of everything that follows.</p>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <strong style="font-size: 1.3rem; display: block; margin-bottom: 0.5rem;">Welcome to Buzzworks VA.</strong>
+                <span style="font-size: 1.1rem;">Let's build your career together.</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
